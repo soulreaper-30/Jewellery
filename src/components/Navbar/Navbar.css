@@ -1,0 +1,238 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 1.25rem 0;
+  transition: var(--transition-smooth);
+  background: transparent;
+}
+
+.navbar--scrolled {
+  background: rgba(248, 245, 239, 0.95);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 1px 0 var(--color-ivory-dark);
+  padding: 1rem 0;
+}
+
+.navbar__container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.navbar__logo {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  font-weight: 600;
+  letter-spacing: 4px;
+  color: var(--color-charcoal);
+  text-decoration: none;
+}
+
+.navbar__logo:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 4px;
+}
+
+.navbar__nav ul {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar__nav a {
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 400;
+  color: var(--color-charcoal);
+  position: relative;
+  transition: var(--transition-smooth);
+  text-decoration: none;
+}
+
+.navbar__nav a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--color-gold);
+  transition: var(--transition-smooth);
+}
+
+.navbar__nav a:hover::after, 
+.navbar__nav a.active::after {
+  width: 100%;
+}
+
+.navbar__nav a:hover, 
+.navbar__nav a.active {
+  color: var(--color-gold);
+}
+
+.navbar__nav a:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 4px;
+}
+
+.navbar__actions {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+}
+
+.navbar__actions button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--color-charcoal);
+  transition: var(--transition-smooth);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.navbar__actions button:hover {
+  color: var(--color-gold);
+}
+
+.navbar__actions button:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.navbar__cart-count {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  background: var(--color-gold);
+  color: white;
+  font-size: 0.65rem;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+}
+
+.navbar__hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 24px;
+  height: 16px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  z-index: 1001;
+}
+
+.navbar__hamburger span {
+  width: 22px;
+  height: 1.5px;
+  background: var(--color-charcoal);
+  transition: var(--transition-smooth);
+  transform-origin: left center;
+}
+
+.navbar__hamburger--open span:nth-child(1) {
+  transform: rotate(45deg);
+}
+
+.navbar__hamburger--open span:nth-child(2) {
+  opacity: 0;
+}
+
+.navbar__hamburger--open span:nth-child(3) {
+  transform: rotate(-45deg);
+}
+
+.navbar__hamburger:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 4px;
+}
+
+.navbar__mobile-menu {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 75%;
+  max-width: 320px;
+  height: 100vh;
+  background: var(--color-ivory);
+  padding: 5rem 2rem;
+  transform: translateX(100%);
+  transition: var(--transition-slow);
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.navbar__mobile-menu--open {
+  transform: translateX(0);
+}
+
+.navbar__mobile-nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.navbar__mobile-nav a {
+  display: block;
+  font-size: 1.1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--color-ivory-dark);
+  color: var(--color-charcoal);
+  text-decoration: none;
+  transition: var(--transition-smooth);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.navbar__mobile-nav a:hover,
+.navbar__mobile-nav a.active {
+  color: var(--color-gold);
+}
+
+.navbar__overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(41, 38, 34, 0.5);
+  z-index: 998;
+  opacity: 0;
+  visibility: hidden;
+  transition: var(--transition-smooth);
+}
+
+.navbar__overlay--open {
+  opacity: 1;
+  visibility: visible;
+}
+
+@media (max-width: 768px) {
+  .navbar__nav {
+    display: none;
+  }
+  .navbar__hamburger {
+    display: flex;
+  }
+}

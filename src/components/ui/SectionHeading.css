@@ -1,0 +1,20 @@
+.section-heading-container {
+  margin-bottom: 2rem;
+}
+
+.section-heading {
+  font-family: var(--font-heading);
+  color: var(--color-charcoal);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.section-heading-container.centered {
+  text-align: center;
+}
+
+.section-heading-line {
+  width: 40px;
+  border-bottom: 1px solid var(--color-gold);
+  margin: 1.5rem auto 0;
+}

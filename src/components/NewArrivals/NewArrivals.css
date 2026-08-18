@@ -1,0 +1,37 @@
+.new-arrivals {
+  background: var(--color-white, #FFFFFF);
+}
+
+.new-arrivals__header {
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+
+.new-arrivals__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: var(--transition-slow);
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 1024px) {
+  .new-arrivals__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .new-arrivals__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
